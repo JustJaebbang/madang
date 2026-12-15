@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>마당서점 | 도서 검색</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="./config.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header>
+    <a href="./" class="brand">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+        <circle cx="18" cy="8" r="6" fill="#f5a437"/>
+        <path fill="currentColor" d="M1 10Q10 10 17 17V33Q10 27 1 27ZM35 10Q26 10 19 17V33Q26 27 35 27Z"/>
+      </svg>마당서점
+    </a>
+    <div id="account">
+      <span id="email-display" hidden></span>
+      <button id="login" class="quiet" aria-controls="auth" aria-expanded="false">로그인</button>
+      <button id="signup" aria-controls="auth" aria-expanded="false">회원가입</button>
+      <button id="logout" hidden>로그아웃</button>
+    </div>
+  </header>
+  <form id="auth" hidden aria-labelledby="auth-title" novalidate>
+    <h2 id="auth-title">로그인</h2>
+    <label>이메일
+      <input id="email" type="email" autocomplete="username" required>
+    </label>
+    <label>비밀번호
+      <input id="password" type="password" autocomplete="current-password" required>
+    </label>
+    <button type="submit">로그인</button>
+    <button class="quiet" id="cancel" type="button">닫기</button>
+  </form>
+  <div role="status" id="auth-status"></div>
+  <main>
+    <section class="hero">
+      <h1>오늘은 어떤 책을 읽을까요?</h1>
+      <form role="search">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/>
+        </svg>
+        <input type="search" aria-label="도서 제목" placeholder="책 제목을 입력하세요">
+        <button>검색</button>
+      </form>
+      <svg class="art" viewBox="0 0 400 260" aria-hidden="true">
+        <circle cx="246" cy="116" r="95" fill="#ffcc68"/>
+        <path fill="#77ad84" d="M0 260Q60 120 223 204Q305 93 400 114V260"/>
+        <path fill="#297562" d="M290 260Q303 198 399 174V260"/>
+        <g fill="#175747">
+          <path d="M93 203Q22 156 35 98Q97 120 93 203M95 187Q62 108 116 63Q136 137 95 187"/>
+          <path d="M322 228Q308 153 362 132Q365 186 322 228"/>
+        </g>
+        <g stroke-linejoin="round" stroke-width="5">
+          <rect x="93" y="211" width="218" height="53" rx="9" fill="#164f46"/>
+          <path d="M308 218H155Q134 238 155 256H308Q298 236 308 218" fill="#fff7dc"/>
+          <path d="M263 218v32l-10-8-10 8v-32" fill="#ef7453"/>
+          <rect x="68" y="170" width="214" height="43" rx="8" fill="#efa83c"/>
+          <path d="M94 174v35m8-35v35m150-35v35" stroke="#fff1c7"/>
+          <g transform="rotate(-10 290 170)">
+            <rect x="106" y="118" width="192" height="51" rx="8" fill="#d85b40"/>
+            <path d="M295 125H161Q145 142 161 162H295Q285 143 295 125" fill="#fff7dc"/>
+            <circle cx="131" cy="143" r="8" fill="#ffcf73"/>
+          </g>
+        </g>
+        <path fill="#fff" d="M171 35l4 14 13 4-13 4-4 14-4-14-13-4 13-4zM347 48l3 10 10 3-10 3-3 10-3-10-10-3 10-3z"/>
+      </svg>
+    </section>
+    <section aria-labelledby="heading">
+      <div class="toolbar">
+        <h2 id="heading">전체 도서</h2>
+        <span id="count"></span>
+        <button id="reset" hidden>전체 보기</button>
+      </div>
+      <div role="status" id="status"></div>
+      <div role="status" id="purchase-status"></div>
+      <div id="books"></div>
+    </section>
+    <section id="orders" hidden aria-labelledby="orders-title">
+      <div class="toolbar">
+        <h2 id="orders-title">내 주문</h2>
+        <button class="quiet" id="refresh-orders">새로고침</button>
+      </div>
+      <div role="status" id="order-status"></div>
+      <ul id="order-list"></ul>
+    </section>
+  </main>
+</body>
+</html>
