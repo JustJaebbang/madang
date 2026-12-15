@@ -16,6 +16,53 @@ const purchaseStatus = document.querySelector("#purchase-status");
 let member = null;
 let orderRequest = 0;
 
+// 제목이 일치하는 책에만 표지 그림을 적용합니다.
+const coverArt = new Map([
+  ["달빛을 빌려주는 서점", ["#24305b", `
+    <circle cx="52" cy="25" r="15" fill="#fff1b4"/><circle cx="58" cy="20" r="13" fill="#24305b"/>
+    <path d="M18 22h6m-3-3v6m9 11h5m-2-3v6M66 48h6m-3-3v6" stroke="#ffe69e"/>
+    <path fill="#bd6651" d="M12 118V63L43 44l31 19v55"/>
+    <path fill="#ffdb8b" d="M18 71h28v29H18zM52 71h16v47H52z"/>
+    <path stroke="#713f41" stroke-width="3" d="M18 85h28M32 71v29M10 64h66M8 118h74"/>
+    <path fill="#172344" d="M0 110h49v8H0z"/> `]],
+  ["두 번째 여름의 지도", ["#66c9ca", `
+    <path fill="#ffedb9" d="M0 0h30Q60 24 32 44T52 75Q76 73 82 94v24H0"/>
+    <path fill="#79ac72" d="M0 0h22Q52 24 24 43T45 82Q70 82 82 107v11H0"/>
+    <path d="M16 107Q69 98 29 78T21 40T22 18" fill="none" stroke="#fff7d8" stroke-dasharray="4 3" stroke-width="2"/>
+    <path stroke="#c34428" stroke-width="3" d="M16 12l12 12m0-12L16 24"/>
+    <path fill="white" d="M61 33v21H48zm3 7v14h10zM47 57h28l-5 5H52z"/> `]],
+  ["고양이가 쓴 기상 일기", ["#f6bd59", `
+    <circle cx="57" cy="24" r="13" fill="#fff394"/>
+    <path fill="#fff9e6" d="M20 43a9 9 0 0 1 3-18 14 14 0 0 1 27 2 8 8 0 0 1 1 16"/>
+    <path stroke="#497a91" stroke-width="3" d="M22 49l-3 7m16-7-3 7m16-7-3 7"/>
+    <path fill="#343347" d="M8 118V61l19 14q15-5 30 0l18-14v57"/>
+    <g fill="#fffad8"><circle cx="27" cy="91" r="7"/><circle cx="56" cy="91" r="7"/></g>
+    <path stroke="#292536" stroke-width="4" d="M29 85v11m29-11v11"/>
+    <path fill="#ffad9e" d="M37 100h10l-5 5z"/> `]],
+  ["골목 끝의 작은 천문대", ["#463779", `
+    <path stroke="#fff0b5" d="M15 16h8m-4-4v8m36 7h10m-5-5v10M34 36h5m-2-3v6M68 9h4m-2-2v4"/>
+    <circle cx="43" cy="76" r="29" fill="#a69ddf"/>
+    <path fill="#ffdb95" d="M22 70a21 21 0 0 1 42 0v38H22"/>
+    <path stroke="#25264e" stroke-width="7" d="M43 56L63 39M22 72h42M43 89v19"/>
+    <path fill="#201e46" d="M0 55l29 24v39H0M82 65L56 84v34h26"/>
+    <path fill="#ffd674" d="M11 84h7v10h-7zm55 9h7v10h-7z"/> `]],
+  ["커피 한 잔과 자바스크립트", ["#f9dd57", `
+    <path fill="none" stroke="#885137" stroke-width="3" d="M33 41q7-5 0-12t0-13m14 25q7-5 0-12t0-13"/>
+    <ellipse cx="43" cy="89" rx="33" ry="7" fill="#db9238"/>
+    <circle cx="62" cy="65" r="11" fill="none" stroke="#fff9e5" stroke-width="6"/>
+    <path fill="#fff9e5" d="M15 49h47v17a23.5 23.5 0 0 1-47 0"/>
+    <ellipse cx="38.5" cy="50" rx="22" ry="5" fill="#633523"/>
+    <path stroke="#482b25" stroke-width="3" fill="none" d="M31 63l-6 6 6 6m14 0 6-6-6-6m-5-2-4 16"/> `]],
+  ["토요일의 옥상 정원", ["#f5c6b4", `
+    <circle cx="54" cy="26" r="16" fill="#fff1b7"/>
+    <path fill="#bb8790" d="M0 118V49h17v19h15v12h24V59h13V45h13v73"/>
+    <path stroke="#205744" stroke-width="3" d="M41 95V31M41 70L18 49M41 58l22-21"/>
+    <path fill="#29785b" d="M41 47Q14 42 21 19Q44 23 41 47M43 58Q41 30 68 33Q70 54 43 58M40 71Q13 74 12 47Q37 45 40 71M42 82Q45 56 73 63Q69 84 42 82"/>
+    <path fill="#bd5130" d="M24 83h35l-5 27H29z"/>
+    <path stroke="#f0834f" stroke-width="7" d="M21 85h41"/>
+    <path fill="#284a43" d="M0 109h82v9H0z"/> `]],
+]);
+
 function bookCard(book) {
   const card = document.createElement("article");
   card.dataset.bookId = book.id;
@@ -23,6 +70,13 @@ function bookCard(book) {
   cover.className = "cover";
   cover.style.setProperty("--tone", String((book.id % 6) * 55 + 95));
   cover.setAttribute("aria-hidden", "true");
+  const art = coverArt.get(book.title.trim());
+  if (art) {
+    const [background, drawing] = art;
+    cover.style.background = background;
+    // 고정된 SVG 도형만 사용하고 DB 문자열은 마크업에 삽입하지 않습니다.
+    cover.innerHTML = '<svg viewBox="0 0 82 118">' + drawing + '</svg>';
+  }
   const info = document.createElement("div");
   const title = document.createElement("h3");
   const author = document.createElement("p");

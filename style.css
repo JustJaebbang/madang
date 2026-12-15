@@ -78,6 +78,19 @@ article {
     radial-gradient(circle at 61% 35%, #ffe2a0 15%, transparent 16%),
     hsl(var(--tone) 38% 53%);
 }
+.cover svg {
+  display: block;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px #0001;
+}
+.cover { position: relative; }
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #0003, transparent 5%, #0002 7%, #fff3 9%, transparent 12%);
+}
 h3 { font-size: 18px; }
 p { margin: 4px 0 14px; color: #68746e; font-size: 14px; }
 strong { color: #145c49; }
